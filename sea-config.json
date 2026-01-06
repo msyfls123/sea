@@ -1,5 +1,7 @@
 {
   "main": "dist/index.cjs",
   "output": "build/sea-prep.blob",
-  "assets": {}
+  "assets": {
+    "templates/index.pug": "dist/templates/index.pug"
+  }
 }

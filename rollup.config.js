@@ -2,6 +2,8 @@ import resolve from "@rollup/plugin-node-resolve";
 import commonjs from "@rollup/plugin-commonjs";
 import json from "@rollup/plugin-json";
 import typescript from "@rollup/plugin-typescript";
+import copy from "rollup-plugin-copy";
+import { getTemplates, setupSEAConfig } from "./script/rollup-helper.js";
 
 export default {
   input: "src/index.ts", // 或 index.ts
@@ -22,6 +24,10 @@ export default {
     "os",
   ],
   plugins: [
+    copy({
+      targets: getTemplates().copyTargets,
+    }),
+    setupSEAConfig(),
     typescript(),
     resolve({
       preferBuiltins: true,

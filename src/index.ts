@@ -1,16 +1,15 @@
 import Koa from "koa";
-import Router from "@koa/router";
 import open from "open";
 import path from "path";
+import { createRouter } from "./routes/route.js";
+import type { IAppContext } from "./consts/type.js";
+import render from "./middlewares/render.js";
 
 export function startServer() {
-  const app = new Koa();
-  const router = new Router();
+  const app = new Koa<Koa.DefaultState, IAppContext>();
+  const router = createRouter();
 
-  router.get("/", (ctx) => {
-    ctx.body = "hello";
-  });
-
+  app.use(render);
   app.use(router.routes());
 
   app.listen(3000, () => {
