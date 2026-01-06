@@ -32,6 +32,9 @@ importers:
       koa:
         specifier: ^3.1.1
         version: 3.1.1
+      node-systray-v2:
+        specifier: github:Edgar-P-yan/node-systray-v2
+        version: https://codeload.github.com/Edgar-P-yan/node-systray-v2/tar.gz/de21859b14596e8ca1c7437f783a92befc38ab46
       open:
         specifier: ^11.0.0
         version: 11.0.0
@@ -714,6 +717,10 @@ packages:
   negotiator@0.6.3:
     resolution: {integrity: sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg==}
     engines: {node: '>= 0.6'}
+
+  node-systray-v2@https://codeload.github.com/Edgar-P-yan/node-systray-v2/tar.gz/de21859b14596e8ca1c7437f783a92befc38ab46:
+    resolution: {tarball: https://codeload.github.com/Edgar-P-yan/node-systray-v2/tar.gz/de21859b14596e8ca1c7437f783a92befc38ab46}
+    version: 2.0.0
 
   object-assign@4.1.1:
     resolution: {integrity: sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==}
@@ -1523,6 +1530,12 @@ snapshots:
   ms@2.1.3: {}
 
   negotiator@0.6.3: {}
+
+  node-systray-v2@https://codeload.github.com/Edgar-P-yan/node-systray-v2/tar.gz/de21859b14596e8ca1c7437f783a92befc38ab46:
+    dependencies:
+      debug: 4.4.3
+    transitivePeerDependencies:
+      - supports-color
 
   object-assign@4.1.1: {}
 

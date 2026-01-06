@@ -31,6 +31,7 @@
     "@types/koa": "^3.0.1",
     "@types/pug": "^2.0.10",
     "koa": "^3.1.1",
+    "node-systray-v2": "github:Edgar-P-yan/node-systray-v2",
     "open": "^11.0.0",
     "pug": "^3.0.3",
     "rollup": "^4.54.0",

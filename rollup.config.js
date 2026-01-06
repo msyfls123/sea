@@ -25,7 +25,17 @@ export default {
   ],
   plugins: [
     copy({
-      targets: getTemplates().copyTargets,
+      targets: [
+        ...getTemplates().copyTargets,
+        {
+          src: "node_modules/node-systray-v2/traybin",
+          dest: ".",
+        },
+        {
+          src: "node_modules/node-systray-v2/traybin/*",
+          dest: "build/traybin/1.0.0",
+        },
+      ],
     }),
     setupSEAConfig(),
     typescript(),
