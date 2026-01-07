@@ -3,7 +3,7 @@ import path from "path";
 
 export const getTrayCopyDir = () => {
   if (isSea()) {
-    return "/traybin";
+    return path.resolve("traybin");
   } else {
     return path.join(path.resolve(), "build/traybin");
   }

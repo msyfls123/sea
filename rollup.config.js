@@ -2,8 +2,18 @@ import resolve from "@rollup/plugin-node-resolve";
 import commonjs from "@rollup/plugin-commonjs";
 import json from "@rollup/plugin-json";
 import typescript from "@rollup/plugin-typescript";
+import replace from "@rollup/plugin-replace";
 import copy from "rollup-plugin-copy";
 import { getTemplates, setupSEAConfig } from "./script/rollup-helper.js";
+import fs from "fs";
+import path from "path";
+
+const pkgJson = JSON.parse(
+  fs.readFileSync(
+    path.resolve("node_modules/node-systray-v2/package.json"),
+    "utf8"
+  )
+);
 
 export default {
   input: "src/index.ts", // 或 index.ts
@@ -33,11 +43,18 @@ export default {
         },
         {
           src: "node_modules/node-systray-v2/traybin/*",
-          dest: "build/traybin/1.0.0",
+          dest: `build/traybin/${pkgJson.version}`,
         },
       ],
     }),
     setupSEAConfig(),
+    replace({
+      preventAssignment: true,
+      delimiters: ["", ""],
+      values: {
+        "require('../package.json')": JSON.stringify(pkgJson),
+      },
+    }),
     typescript(),
     resolve({
       preferBuiltins: true,
